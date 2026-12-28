@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone, list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#00694A}a:hover{color:#004D36}
+:focus-visible{outline:3px solid #12211B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #F1F5F3; color: #12211B; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 17px; line-height: 1.4">
+  <header style="flex: none; background: #00694A; color: #FFFFFF; padding: 24px 16px 18px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800">Your 7-day home kit</h1>
+      <a href="PhoneHousehold.dc.html" aria-label="Edit answers" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #FFFFFF; border-radius: 10px; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z M15 5l4 4"></path></svg></a>
+    </div>
+    <div aria-live="polite" style="margin-top: 8px; font-weight: 600">{{ doneText }}</div>
+    <div style="height: 10px; margin-top: 8px; border-radius: 5px; background: #003D2B; overflow: hidden"><div style="height: 100%; width: {{ donePct }}; background: #FFFFFF; border-radius: 5px"></div></div>
+  </header>
+  <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{ sections }}" as="s" hint-placeholder-count="4">
+      <section style="flex: none; background: #FFFFFF; border: 1px solid #CBD6D0; border-radius: 14px; overflow: hidden">
+        <h2 style="margin: 0; font-size: 18px; line-height: 1.3"><button type="button" onClick="{{ s.toggle }}" aria-expanded="{{ s.open }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; box-sizing: border-box; padding: 10px 14px; border: 0; background: #FFFFFF; color: #12211B; font: inherit; font-weight: 700; text-align: left">
+          <svg style="flex: none; color: #00694A" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.d }}"></path></svg>
+          <span style="flex: 1; min-width: 0">{{ s.name }}</span>
+          <span style="flex: none; font-size: 16px; font-weight: 600; color: #46564E; font-variant-numeric: tabular-nums">{{ s.count }}</span>
+          <svg style="flex: none; transform: rotate({{ s.turn }})" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button></h2>
+        <sc-if value="{{ s.open }}" hint-placeholder-val="{{ true }}">
+          <ul style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{ s.items }}" as="i" hint-placeholder-count="5">
+              <li style="border-top: 1px solid #DFE7E3; background: {{ i.bg }}"><label style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 11px 14px">
+                <input type="checkbox" checked="{{ i.on }}" onChange="{{ i.tick }}" style="flex: none; width: 26px; height: 26px; margin: 0; accent-color: #00694A">
+                <span style="flex: none; width: 62px; font-weight: 700; color: #00694A; font-variant-numeric: tabular-nums">{{ i.q }}</span>
+                <span style="flex: 1; min-width: 0"><span style="font-weight: 600">{{ i.name }}</span><span style="display: flex; align-items: center; gap: 5px; font-size: 15px; color: {{ i.ink }}; font-weight: {{ i.weight }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.d }}"></path></svg>{{ i.life }}</span></span>
+              </label></li>
+            </sc-for>
+          </ul>
+        </sc-if>
+      </section>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CLOCK = 'M12 6v6l4 2 M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0';
+const AGAIN = 'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5';
+const SECTIONS = [
+  ['food', 'Water and food', 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z', [
+    ['84 L', 'Water', 'Every 6 months', 1], ['3.8 kg', 'White rice', 'Indefinite'], ['2.0 kg', 'Dry beans or lentils', 'Indefinite'], ['0.5 kg', 'Dried pasta', '5–10 years'],
+    ['0.7 kg', 'Rolled oats', '20–30 years'], ['5.9 kg', 'Canned chili, stew and soup', '2–5 years'], ['0.5 kg', 'Canned tuna or chicken', '2–5 years'],
+    ['1.6 kg', 'Freeze-dried meals', '20–30 years'], ['0.2 kg', 'Peanut butter', '2–5 years'], ['0.4 kg', 'Energy bars, about 7', '1–2 years', 1]]],
+  ['light', 'Light and power', 'M13 2 3 14h9l-1 8 10-12h-9l1-8z', [
+    ['2 sets', 'Spare batteries for each device', 'Check yearly', 1], ['3', 'Power banks with cables', 'Check yearly', 1], ['2 packs', 'Waterproof matches or lighters', 'Check yearly', 1]]],
+  ['pets', 'Pets', 'M9 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M16 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M18 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z', [
+    ['7 L', 'Extra water for pets', 'Every 6 months', 1], ['7 days', 'Food for 1 pet', 'Check yearly', 1]]],
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: { food: true }, done: { food0: true, food1: true, food2: true } }; }
+  renderVals() {
+    const s = this.state, flip = (key, id) => () => this.setState((st) => ({ [key]: { ...st[key], [id]: !st[key][id] } }));
+    const total = SECTIONS.reduce((a, x) => a + x[3].length, 0), done = Object.values(s.done).filter(Boolean).length;
+    return { doneText: done + ' of ' + total + ' packed', donePct: (done / total * 100).toFixed(1) + '%',
+      sections: SECTIONS.map(([id, name, d, list]) => ({ name, d, open: !!s.open[id], turn: s.open[id] ? '180deg' : '0deg', toggle: flip('open', id),
+        count: list.filter((_, k) => s.done[id + k]).length + ' of ' + list.length,
+        items: list.map(([q, nm, life, soon], k) => { const on = !!s.done[id + k]; return { q, name: nm, life, on, tick: flip('done', id + k), bg: on ? '#F1F5F3' : '#FFFFFF', ink: soon ? '#7A4B00' : '#46564E', weight: soon ? 600 : 400, d: soon ? AGAIN : CLOCK }; }) })) };
+  }
+}
+</script>
+</body>
+</html>

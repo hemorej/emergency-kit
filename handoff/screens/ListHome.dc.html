@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home kit list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#F1F5F3}
+a{color:#00694A}a:hover{color:#004D36}
+:focus-visible{outline:3px solid #12211B;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F1F5F3; color: #12211B; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #CBD6D0">
+    <div style="max-width: 1120px; box-sizing: border-box; margin: 0 auto; padding: 14px clamp(16px, 4vw, 32px); display: flex; align-items: center; gap: 12px">
+      <span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; background: #00694A; color: #FFFFFF">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2 M12 11v6 M9 14h6"></path></svg>
+      </span>
+      <span style="font-size: 19px; font-weight: 700">Emergency Kit Planner</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1120px; box-sizing: border-box; margin: 0 auto; padding: 40px clamp(16px, 4vw, 32px) 56px">
+    <h1 style="margin: 0; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.01em">Your 7-day home kit</h1>
+    <p style="margin: 8px 0 0; color: #46564E; font-size: 18px">Power outage or winter storm. 2 adults, 1 kid, 1 pet, with prescriptions.</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 24px">
+      <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #7E9489; border-radius: 10px; background: #FFFFFF; color: #12211B; font-weight: 600; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z M15 5l4 4"></path></svg>Edit answers</a>
+      <button type="button" onClick="{{ print }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid #7E9489; border-radius: 10px; background: #FFFFFF; color: #12211B; font: inherit; font-weight: 600; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 9V3h12v6 M6 14h12v8H6z"></path></svg>Print</button>
+      <label style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ notes }}" onChange="{{ toggleNotes }}" style="width: 20px; height: 20px; margin: 0; accent-color: #00694A">Show tips</label>
+      <button type="button" onClick="{{ toggleAll }}" style="height: 44px; padding: 0 8px; border: 0; background: none; color: #00694A; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ allLabel }}</button>
+      <button type="button" onClick="{{ clear }}" style="height: 44px; padding: 0 8px; border: 0; background: none; color: #00694A; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Clear ticks</button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap-reverse; gap: 24px 32px">
+      <div style="flex: 999 1 480px; min-width: 0; align-self: flex-end; display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="6">
+          <section style="background: #FFFFFF; border: 1px solid #CBD6D0; border-radius: 14px; overflow: hidden">
+            <h2 style="margin: 0; font-size: 20px; line-height: 1.3"><button type="button" onClick="{{ s.toggle }}" aria-expanded="{{ s.open }}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; box-sizing: border-box; padding: 12px 20px; border: 0; background: #FFFFFF; color: #12211B; font: inherit; font-weight: 700; text-align: left; cursor: pointer">
+              <svg style="flex: none; color: #00694A" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.d }}"></path></svg>
+              <span style="flex: 1; min-width: 0">{{ s.name }}</span>
+              <span style="flex: none; font-size: 16px; font-weight: 600; color: {{ s.countInk }}; font-variant-numeric: tabular-nums">{{ s.count }}</span>
+              <svg style="flex: none; transform: rotate({{ s.turn }})" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button></h2>
+            <sc-if value="{{ s.open }}" hint-placeholder-val="{{ true }}">
+              <ul style="list-style: none; margin: 0; padding: 0">
+                <sc-for list="{{ s.items }}" as="i" hint-placeholder-count="6">
+                  <li style="border-top: 1px solid #DFE7E3; background: {{ i.bg }}">
+                    <div style="display: flex; align-items: flex-start; gap: 14px; padding: 12px 20px">
+                      <input id="{{ i.id }}" type="checkbox" checked="{{ i.on }}" onChange="{{ i.tick }}" style="flex: none; width: 24px; height: 24px; margin: 1px 2px; accent-color: #00694A; cursor: pointer">
+                      <div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px">
+                        <label for="{{ i.id }}" style="flex: 1 1 260px; min-width: 0; display: flex; align-items: baseline; gap: 14px; cursor: pointer">
+                          <span style="flex: none; width: 74px; font-weight: 700; color: #00694A; font-variant-numeric: tabular-nums">{{ i.q }}</span>
+                          <span style="flex: 1; min-width: 0; line-height: 1.4"><span style="font-weight: 600">{{ i.name }}</span><sc-if value="{{ i.note }}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 15px; color: #46564E">{{ i.note }}</span></sc-if><sc-if value="{{ i.changed }}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 15px; font-weight: 600; color: #7A4B00">{{ i.changed }}</span></sc-if></span>
+                        </label>
+                        <sc-if value="{{ i.life }}" hint-placeholder-val="{{ true }}"><span style="flex: none; width: 138px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: {{ i.lifeW }}; color: {{ i.lifeInk }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.lifeD }}"></path></svg>{{ i.life }}</span></sc-if>
+                        <sc-if value="{{ i.w }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 74px; text-align: right; font-size: 16px; font-variant-numeric: tabular-nums">{{ i.w }}</span></sc-if>
+                      </div>
+                    </div>
+                    <sc-if value="{{ i.hasSubs }}" hint-placeholder-val="{{ false }}">
+                      <div style="padding: 0 20px 10px 150px">
+                        <button type="button" onClick="{{ i.toggleSubs }}" aria-expanded="{{ i.subsOpen }}" style="min-height: 32px; padding: 0; border: 0; background: none; color: #00694A; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ i.subsLabel }}</button>
+                        <sc-if value="{{ i.subsOpen }}" hint-placeholder-val="{{ false }}">
+                          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 20px; padding: 4px 0">
+                            <sc-for list="{{ i.subs }}" as="b" hint-placeholder-count="4"><label style="display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 16px; line-height: 1.35; cursor: pointer"><input type="checkbox" checked="{{ b.on }}" onChange="{{ b.tick }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #00694A">{{ b.name }}</label></sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-if>
+                  </li>
+                </sc-for>
+              </ul>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+
+      <aside style="flex: 1 1 300px; min-width: 0; align-self: flex-end; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #00694A; color: #FFFFFF; border-radius: 14px; padding: 28px">
+          <div aria-live="polite" style="font-size: 20px; font-weight: 700; line-height: 1.3">{{ doneText }}</div>
+          <div style="height: 12px; margin-top: 12px; border-radius: 6px; background: #003D2B; overflow: hidden"><div style="height: 100%; width: {{ donePct }}; background: #FFFFFF; border-radius: 6px"></div></div>
+          <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 18px">
+            <sc-for list="{{ facts }}" as="n" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 16px; border-top: 1px solid #4D9680; padding-top: 18px">
+                <svg style="flex: none" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.d }}"></path></svg>
+                <div><div style="font-size: 32px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums">{{ n.amount }}</div><div style="font-size: 16px">{{ n.what }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #CBD6D0; border-radius: 14px; padding: 20px 24px">
+          <h2 style="margin: 0 0 8px; font-size: 18px; line-height: 1.3; font-weight: 700">Keep it fresh</h2>
+          <p style="margin: 0; font-size: 16px"><strong>Every 6 months:</strong> replace stored water, for people and pets.</p>
+          <p style="margin: 8px 0 0; font-size: 16px"><strong>Every year:</strong> check expiry on {{ yearly }} items, marked “Check yearly”.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dc-import name="SourcesFooter" demo="{{ false }}" hint-size="100%,77px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+const ICON = {
+  drop: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+  fork: 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2 M7 2v20 M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7',
+  zap: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+  cross: 'M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z',
+  file: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M16 13H8 M16 17H8',
+  paw: 'M9 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M16 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M18 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z',
+  tent: 'M3.5 21 14 3 M20.5 21 10 3 M15.5 21 12 15l-3.5 6 M2 21h20',
+  lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M7 11V7a5 5 0 0 1 10 0v4',
+  cash: 'M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M6 12h.01 M18 12h.01',
+  clock: 'M12 6v6l4 2 M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0',
+  again: 'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5',
+};
+const LIFE = { ind: ['Indefinite'], y30: ['20–30 years'], y10: ['5–10 years'], y5: ['2–5 years'], y2: ['1–2 years', 1], mo6: ['Every 6 months', 1], chk: ['Check yearly', 1] };
+// [id, amount, name, tip, shelf life, contents, grams, estimated]
+const FIRST = { open: { food: true, light: true }, done: ['water', 'rice', 'beans', 'pasta', 'canned', 'torch', 'radio', 'contacts'], was: { powerbank: 'You ticked 2. The amount is now 3.' } };
+const SECTIONS = [
+  ['food', 'Water and food', 'drop', [
+    ['water', '84 L', 'Water for drinking, cooking and washing', '4 L per person per day. Replace stored tap water every 6 months.', 'mo6', ['Purification tablets or unscented bleach, as a backup']],
+    ['rice', '3.8 kg', 'White rice', 'Store sealed in mylar bags or buckets with oxygen absorbers.', 'ind'],
+    ['beans', '2.0 kg', 'Dry beans or lentils', 'Store like rice. Needs water and fuel to cook.', 'ind'],
+    ['pasta', '0.5 kg', 'Dried pasta', 'Sealed container, 8 to 10 years.', 'y10'],
+    ['oats', '0.7 kg', 'Rolled oats', 'Sealed in mylar.', 'y30'],
+    ['canned', '5.9 kg', 'Canned chili, stew and soup', 'Ready to eat. Usually safe past the best-by date.', 'y5'],
+    ['tuna', '0.5 kg', 'Canned tuna or chicken', 'High in protein and compact.', 'y5'],
+    ['fd', '1.6 kg', 'Freeze-dried meals', 'Lightweight. Needs hot water.', 'y30'],
+    ['pb', '0.2 kg', 'Peanut butter', 'Unopened, in a cool, dark place.', 'y5'],
+    ['milk', '0.3 kg', 'Powdered milk', 'Sealed. Calcium and protein.', 'y30'],
+    ['bars', '0.4 kg', 'Energy bars, about 7', 'Quick, no-cook energy. Rotate regularly.', 'y2'],
+    ['mre', '0.6 kg', 'MREs, about 1 meal', 'No-cook backup. Shelf life drops in heat.', 'y10'],
+    ['oil', '0.5 kg', 'Cooking oil', 'Coconut oil keeps longest.', 'y5'],
+    ['honey', '0.5 kg', 'Honey', 'May crystallize. It is still safe.', 'ind'],
+    ['salt', '0.5 kg', 'Iodized salt', 'Keep dry. Also replaces electrolytes.', 'ind'],
+    ['stove', '1', 'Small camping stove with fuel', 'Never use indoors, in tents or in closed spaces.', 'chk', ['Small camping stove', 'Fuel']],
+    ['dishes', '3 sets', 'Plates, cups and utensils', '', '', ['3 sets of plates, cups and utensils', '1 manual can opener']],
+  ]],
+  ['light', 'Light, power and communication', 'zap', [
+    ['torch', '3', 'Flashlights', '', ''],
+    ['radio', '1', 'Battery-operated radio', '', ''],
+    ['batteries', '2 sets', 'Spare batteries for each device', 'For flashlights and radio.', 'chk'],
+    ['powerbank', '3', 'Power banks with phone cables, charged', '10,000 mAh or more each.', 'chk'],
+    ['matches', '2 packs', 'Waterproof matches or lighters', '', 'chk'],
+  ]],
+  ['health', 'Health and hygiene', 'cross', [
+    ['rx', '7 days', 'Prescription medication', 'Canada suggests a couple of weeks if you can.', 'chk', ['Written list of medications and doses']],
+    ['firstaid', '1', 'First aid kit', '', 'chk', ['Gauze pads', 'Adhesive tape', 'Roller and triangular bandages', 'Assorted adhesive bandages', 'Eye patches', 'Safety pins', 'Scissors', 'Tweezers', 'Non-latex gloves', 'Antiseptic wipes or soap', 'Antibiotic ointment', 'Cold packs', 'Thermometer', 'CPR face shield or pocket mask', 'Emergency blanket', 'Pain relievers', 'Antihistamine', 'Anti-diarrhea medicine', 'First aid manual']],
+    ['glasses', '1 pair', 'Backup glasses for each person who wears them', '', ''],
+    ['kids', '', 'Child supplies', 'Diapers, formula or baby food, comfort items and a few activities, as your children need.', ''],
+    ['tp', '3 rolls', 'Toilet paper', '', ''],
+    ['menstrual', '', 'Menstrual supplies', 'Enough for one cycle.', 'chk'],
+    ['sanitizer', '500 mL', 'Hand sanitizer, plus 3 packs of wet wipes', '', 'chk'],
+    ['toiletries', '3 sets', 'Soap, toothbrush and toothpaste', '', ''],
+  ]],
+  ['money', 'Money and documents', 'file', [
+    ['cash', '$750', 'Cash, in small bills and coins', 'About $250 per person per week. Keep cards as well, so you have a second way to pay.', ''],
+    ['contacts', '1', 'Written list of emergency contacts', 'Include one person out of the area.', ''],
+    ['docs', '1', 'Folder of important documents', 'In a fireproof or waterproof container, somewhere safe and easy to grab. Ask each issuer whether you need the original or a certified copy.', '', ['ID (birth certificate, passport)', 'Insurance policies', 'Bank and card contact numbers and recent statements', 'Medical and vaccination records', 'Ownership papers (property, vehicle)', 'Will and power of attorney', 'Utility account details', 'A few irreplaceable photos']],
+    ['maps', '1', 'Printed local map, with pen and paper', 'Also download offline maps to your phone.', ''],
+  ]],
+  ['pets', 'Pets', 'paw', [
+    ['petwater', '7 L', 'Extra water for pets', 'About 1 L per pet per day. Large dogs need more.', 'mo6'],
+    ['petfood', '7 days', 'Food for 1 pet', 'Sweden advises at least a week.', 'chk'],
+    ['petmeds', '7 days', 'Pet medication, if any', '', 'chk'],
+    ['petgear', '1 set', 'Leash or carrier, bowls, and litter or waste bags', '', ''],
+  ]],
+  ['warm', 'Warmth, tools and shelter', 'tent', [
+    ['blanket', '3', 'Sleeping bags or warm blankets', 'One each.', ''],
+    ['heating', '1', 'Heating source that works without mains power', 'Use only heaters made for indoor use, and keep the room ventilated.', 'chk', ['Heating source', 'Fuel']],
+    ['extinguisher', '1', 'Fire extinguisher', '', 'chk'],
+    ['clothes', '3 sets', 'Spare clothes and sturdy footwear', '', ''],
+    ['bags', '14', 'Garbage bags, plus duct tape and plastic sheeting', '1 roll each of tape and sheeting, to seal windows if told to shelter in place.', 'chk'],
+    ['tools', '1', 'Multi-tool and whistle', '', ''],
+    ['towel', '3', 'Towels', '', ''],
+  ]],
+  ['digital', 'Digital readiness', 'lock', [
+    ['meet', '', 'Agree on a meeting place and check-in times', 'In case phones or internet are down.', ''],
+  ]],
+];
+const FACTS = () => [
+  { amount: '84 L', what: 'of water for 3 people', d: ICON.drop },
+  { amount: '18 kg', what: 'of food, 4,800 calories a day', d: ICON.fork },
+  { amount: '$750', what: 'in cash, small bills and coins', d: ICON.cash },
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: { ...FIRST.open }, done: Object.fromEntries(FIRST.done.map((id) => [id, true])), subs: {}, notes: true };
+  }
+  renderVals() {
+    const s = this.state, items = SECTIONS.flatMap((x) => x[3]), done = items.filter((i) => s.done[i[0]]).length;
+    const flip = (key, id) => () => this.setState((st) => ({ [key]: { ...st[key], [id]: !st[key][id] } }));
+    const allOpen = SECTIONS.every((x) => s.open[x[0]]);
+    const kg = (g) => g < 1000 ? Math.round(g) + ' g' : (g / 1000).toFixed(2) + ' kg';
+    return {
+      notes: s.notes, toggleNotes: () => this.setState({ notes: !s.notes }),
+      print: () => window.print(),
+      clear: () => this.setState({ done: {} }),
+      allLabel: allOpen ? 'Close all sections' : 'Open all sections',
+      toggleAll: () => this.setState({ open: Object.fromEntries(SECTIONS.map((x) => [x[0], !allOpen])) }),
+      doneText: done + ' of ' + items.length + ' packed', donePct: (done / items.length * 100).toFixed(1) + '%',
+      yearly: items.filter((i) => i[4] === 'chk').length,
+      facts: FACTS(items),
+      sections: SECTIONS.map(([id, name, icon, list]) => {
+        const n = list.filter((i) => s.done[i[0]]).length;
+        return { name, d: ICON[icon], open: !!s.open[id], turn: s.open[id] ? '180deg' : '0deg', toggle: flip('open', id),
+          count: n + ' of ' + list.length, countInk: n === list.length ? '#00694A' : '#46564E',
+          items: list.map(([iid, q, label, note, life, subs, g, est]) => {
+            const on = !!s.done[iid], L = LIFE[life] || [''], so = !!s.subs[iid];
+            return { id: 'c-' + iid, q, name: label, note: s.notes ? note : '', on, tick: flip('done', iid),
+              bg: on ? '#F1F5F3' : '#FFFFFF', changed: on ? '' : (FIRST.was[iid] || ''),
+              life: L[0], lifeW: L[1] ? 600 : 400, lifeInk: L[1] ? '#7A4B00' : '#46564E', lifeD: L[1] ? ICON.again : ICON.clock,
+              w: g ? (est ? '~' : '') + kg(g) : '',
+              hasSubs: !!subs, subsOpen: so, toggleSubs: flip('subs', iid),
+              subsLabel: subs ? (so ? 'Hide contents' : 'Show contents (' + subs.length + ')') : '',
+              subs: (subs || []).map((nm, k) => ({ name: nm, on: !!s.done[iid + '/' + k], tick: flip('done', iid + '/' + k) })) };
+          }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

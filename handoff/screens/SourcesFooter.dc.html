@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Footer with sources</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: #12211B; background: #F1F5F3; font-size: 16px; line-height: 1.5">
+  <sc-if value="{{ demo }}" hint-placeholder-val="{{ false }}"><div style="height: 516px"></div></sc-if>
+  <footer style="border-top: 1px solid #CBD6D0">
+    <div style="position: relative; max-width: 1120px; box-sizing: border-box; margin: 0 auto; padding: 16px clamp(16px, 4vw, 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+      <p style="margin: 0; color: #46564E">Your answers and ticks stay in this browser.</p>
+      <div onMouseEnter="{{ enter }}" onMouseLeave="{{ leave }}" onKeyDown="{{ key }}">
+        <button type="button" onClick="{{ toggle }}" aria-expanded="{{ open }}" aria-label="Sources" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid {{ edge }}; border-radius: 10px; background: {{ fill }}; color: {{ ink }}; cursor: pointer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+        </button>
+        <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; right: clamp(16px, 4vw, 32px); bottom: 60px; width: min(860px, calc(100% - 32px)); box-sizing: border-box; padding-bottom: 10px; z-index: 10">
+            <div style="max-height: 480px; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD6D0; border-radius: 14px; box-shadow: 0 12px 32px rgba(18, 33, 27, 0.18); padding: 24px">
+              <h2 style="margin: 0 0 16px; font-size: 20px; line-height: 1.3; font-weight: 700">Where the numbers come from</h2>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 28px">
+                <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+                  <div>
+                    <h3 style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #00694A">{{ g.name }}</h3>
+                    <ul style="list-style: none; margin: 0; padding: 0">
+                      <sc-for list="{{ g.links }}" as="l" hint-placeholder-count="5">
+                        <li style="padding: 5px 0; font-size: 15px; line-height: 1.35"><a href="{{ l.url }}" target="_blank" rel="noopener" style="color: #12211B; text-decoration-color: #7E9489; text-underline-offset: 3px">{{ l.name }}</a><span style="display: block; color: #46564E; font-size: 14px">{{ l.use }}</span></li>
+                      </sc-for>
+                    </ul>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":null,"default":true},"$preview":{"width":1280,"height":600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { hover: false, pinned: props.demo !== false }; }
+  renderVals() {
+    const open = this.state.hover || this.state.pinned;
+    const l = (name, use, url) => ({ name, use, url });
+    const ca = 'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-kits';
+    return {
+      demo: this.props.demo !== false, open,
+      edge: open ? '#00694A' : '#7E9489', fill: open ? '#00694A' : '#FFFFFF', ink: open ? '#FFFFFF' : '#00694A',
+      enter: () => this.setState({ hover: true }),
+      leave: () => this.setState({ hover: false }),
+      toggle: () => this.setState({ pinned: !this.state.pinned, hover: false }),
+      key: (e) => { if (e.key === 'Escape') this.setState({ pinned: false, hover: false }); },
+      groups: [
+        { name: 'Amounts and weights', links: [
+          l('Prepper Evolution: Bug Out Bag Weight Calculator', 'Go-bag items and weights', 'https://prepperevolution.com/tools/bug-out-bag-calculator'),
+          l('Prepper Evolution: Food Storage Calculator', 'Food, calories and shelf life', 'https://prepperevolution.com/tools/food-storage-calculator')] },
+        { name: 'Canada', links: [
+          l('Emergency kit checklist', '4 L of water per person per day', 'https://www.canada.ca/content/dam/ps-sp/documents/services/policing/emergencies/preparedness/get-prepared/emergency-kits/get-kit/checklist-en.pdf'),
+          l('Emergency kits', 'Medication and cash', ca + '.html'),
+          l('Emergency household kit', 'Easy-to-carry container', ca + '/get-kit.html'),
+          l('Digital disruption checklist', 'Centre for Cyber Security', 'https://www.cyber.gc.ca/sites/default/files/digital-disruption-checklist.pdf'),
+          l('First aid kit contents', 'Canadian Red Cross', 'https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/kit-contents'),
+          l('First aid kit essentials', 'Nova Scotia 811', 'https://811.novascotia.ca/health_topics/first-aid-kit-essentials/')] },
+        { name: 'Other countries', links: [
+          l('Germany: Planning ahead for crises', 'Emergency bags, documents', 'https://www.bbk.bund.de/SharedDocs/Downloads/EN/Mediathek/Publikationen/ratgeber-englisch_download.pdf?__blob=publicationFile&v=13'),
+          l('Germany: Stockpiling guidance', '3 to 10 days, in German', 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten_node.html'),
+          l('Sweden: Home preparedness', 'A week of supplies', 'https://www.mcf.se/en/advice-for-individuals/home-preparedness--prepping-for-at-least-a-week/'),
+          l('United Kingdom: Be ready', '', 'https://beready.campaign.gov.uk/be-ready-for-emergencies/'),
+          l('United States: Evacuation', '', 'https://www.ready.gov/evacuation'),
+          l('United States: Build a kit', '', 'https://www.ready.gov/kit'),
+          l('United States: Pets', '', 'https://www.ready.gov/pets'),
+          l('Australia (NSW): Survival kit', '', 'https://www.nsw.gov.au/emergency/prepare/emergency-survival-kit')] },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
