@@ -21,10 +21,7 @@ everything is ready to eat; longer kits add food to cook, and the longer pandemi
 Items that only pay off after several days (stove, water filter, bucket toilet) appear from 6 days: see `LONG` in `index.html`.
 The "Start here" card and the extra home items come from Prepper Evolution's emergency preparedness checklist.
 
-## Hosting
 
-GitHub Pages: repo Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
+## Licence
 
-DigitalOcean Spaces: upload `index.html`, `sw.js`, `manifest.json` and `icons/` together, keeping the same layout, with
-public read access. `sw.js` must be served as `text/javascript`. Share the page's file URL
-(`https://<bucket>.<region>.digitaloceanspaces.com/index.html`).
+GPL-2.0, see `LICENSE`. The embedded font (SIL OFL 1.1) and Lucide icons (ISC) keep their own licences.
